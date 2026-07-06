@@ -1,0 +1,15 @@
+export const ERROR_MESSAGES = {
+
+    lockedOut:
+        'Epic sadface: Sorry, this user has been locked out.',
+
+    invalidCredentials:
+        'Epic sadface: Username and password do not match any user in this service',
+
+    missingUsername:
+        'Epic sadface: Username is required',
+
+    missingPassword:
+        'Epic sadface: Password is required'
+
+};
