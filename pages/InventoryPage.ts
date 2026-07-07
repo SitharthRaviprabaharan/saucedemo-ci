@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { expect, Locator, Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 import { URLS } from '../constants/urls';
 import { SortOption } from '../constants/sortOptions';
@@ -61,5 +61,34 @@ export class InventoryPage extends BasePage {
 
   async openCart(): Promise<void> {
     await this.cartIcon.click();
+  }
+
+  async addProductToCart(productName: string) {
+    await this.addToCart(productName);
+  }
+
+  async verifyInventoryPageLoaded(): Promise<void> {
+    await expect(this.page).toHaveURL(/inventory/);
+    await expect(this.pageTitle).toHaveText('Products');
+  }
+
+  async verifyCartBadgeCount(expectedCount: number): Promise<void> {
+    if (expectedCount === 0) {
+        await expect(this.cartBadge).toBeHidden();
+    } else {
+        await expect(this.cartBadge).toHaveText(expectedCount.toString());
+    }
+  }
+
+  async addProductsToCart(products: string[]): Promise<void> {
+    for (const product of products) {
+        await this.addToCart(product);
+    }
+  }
+
+  async removeProductsFromCart(products: string[]): Promise<void> {
+    for (const product of products) {
+        await this.removeFromCart(product);
+    }
   }
 }

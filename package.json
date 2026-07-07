@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "playwright test",
-    "test:geaded": "playwright test --headed",
+    "test:headed": "playwright test --headed",
     "smoke": "playwright test --grep @smoke",
     "smoke:headed": "playwright test --grep @smoke --headed",
     "sanity": "playwright test --grep @sanity",
