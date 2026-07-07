@@ -66,4 +66,8 @@ export class CartPage extends BasePage {
             .getByRole('button', { name: 'Remove' })
             .click();
     }
+    async proceedToCheckout(): Promise<void> {
+        await this.checkoutButton.click();
+    }
+
 }
