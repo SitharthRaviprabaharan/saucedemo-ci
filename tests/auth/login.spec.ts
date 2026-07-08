@@ -1,13 +1,10 @@
-import { expect, test } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import { test, expect } from '../../fixtures/baseFixture';
 import { loginData } from '../../test-data/loginData';
 import { ERROR_MESSAGES } from '../../constants/errorMessages';
 
 test.describe('Authentication - Login', () => {
 
-    test('@smoke @sanity Login page loads successfully', async ({ page }) => {
-
-        const loginPage = new LoginPage(page);
+    test('@smoke Login page loads successfully', async ({ loginPage }) => {
 
         await loginPage.navigate();
 
@@ -15,9 +12,7 @@ test.describe('Authentication - Login', () => {
 
     });
 
-    test('@smoke @sanity Standard user can login successfully', async ({ page }) => {
-
-        const loginPage = new LoginPage(page);
+    test('@smoke @sanity Standard user can login successfully', async ({ loginPage }) => {
 
         await loginPage.navigate();
 
@@ -26,13 +21,11 @@ test.describe('Authentication - Login', () => {
             loginData.standardUser.password
         );
 
-        await expect(page).toHaveURL(/inventory/);
+        await expect(loginPage.page).toHaveURL(/inventory/);
 
     });
 
-    test('@regression Locked out user cannot login', async ({ page }) => {
-
-        const loginPage = new LoginPage(page);
+    test('@regression Locked out user cannot login', async ({ loginPage }) => {
 
         await loginPage.navigate();
 
@@ -45,9 +38,7 @@ test.describe('Authentication - Login', () => {
 
     });
 
-    test('@regression Invalid username and password shows error', async ({ page }) => {
-
-        const loginPage = new LoginPage(page);
+    test('@regression Invalid username and password shows error', async ({ loginPage }) => {
 
         await loginPage.navigate();
 
@@ -60,9 +51,7 @@ test.describe('Authentication - Login', () => {
 
     });
 
-    test('@regression Empty username displays validation message', async ({ page }) => {
-
-        const loginPage = new LoginPage(page);
+    test('@regression Empty username displays validation message', async ({ loginPage }) => {
 
         await loginPage.navigate();
 
@@ -75,9 +64,7 @@ test.describe('Authentication - Login', () => {
 
     });
 
-    test('@regression Empty password displays validation message', async ({ page }) => {
-
-        const loginPage = new LoginPage(page);
+    test('@regression Empty password displays validation message', async ({ loginPage }) => {
 
         await loginPage.navigate();
 
@@ -90,9 +77,7 @@ test.describe('Authentication - Login', () => {
 
     });
 
-    test('@regression Empty username and password displays username validation first', async ({ page }) => {
-
-        const loginPage = new LoginPage(page);
+    test('@regression Empty username and password displays username validation first', async ({ loginPage }) => {
 
         await loginPage.navigate();
 
@@ -102,9 +87,7 @@ test.describe('Authentication - Login', () => {
 
     });
 
-    test('@regression Username is case sensitive', async ({ page }) => {
-
-        const loginPage = new LoginPage(page);
+    test('@regression Username is case sensitive', async ({ loginPage }) => {
 
         await loginPage.navigate();
 
